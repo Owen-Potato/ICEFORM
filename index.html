@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Feed Sign Up</title>
+
+    <style>
+        * {
+            margin: 0;
+        }
+
+        body {
+            background: rgb(120, 96, 64);
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        #formContainer {
+            background-color: white;
+            width: 400px;
+            border: 8px solid #003399;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .header-image {
+            background-image: url(images/jesus_feeds_5000.jpeg);
+            background-size: cover;
+            background-position: center;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .header-image h1 { font-size: 2rem; margin: 0;}
+        .header-image p { font-size: 1.2rem; margin: 0;}
+
+        #closeBtn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            padding: 2px 8px;
+            font-weight: bold;
+        }
+
+        form {
+            padding: 20px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-row label:first-child {
+            width: 100px;
+            font-weight: bold;
+        }
+
+        input[type='text'], input[type="password"], input[type="email"] {
+            flex-grow: 1;
+            padding: 5px;
+            border: 1pxd solid #999;
+        }
+
+        .radio-group, .checkbox-group {
+            margin-left: 100px;
+            margin-bottom: 10px;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .footer-nav {
+            background-color: #111;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            border-top: 1px solid #555;
+        }
+
+        .footer-item {
+            color: #d4af37;
+            font-size: 0.6rem;
+            text-align: center;
+            padding: 15px 5px;
+            border-right: 1px solid #555;
+            text-transform: uppercase;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+        }
+
+        .footer-item:last-child {border-right: none;}
+
+        .footer-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 0px;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-around;
+        }
+
+        .footer-item {
+            flex-direction: column;
+            padding: 10px 5px;
+        }
+
+
+    </style>
+
+
+
+
+</head>
+
+<body>
+    <div id="formContainer">
+
+        <div class="header-image">
+            <h1>Daily Feed</h1>
+            <p>Scripture a Day</p>
+        </div>
+
+
+        <h3>Sign Up for Daily Scripture Feed</h3>
+        <form id="myForm">
+            <button type="button" id="closeBtn">X</button>
+            <label for="username">User Name:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label>Gender:</label>
+            <div>
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female" required>
+                <label for="female">Female</label>
+            </div>
+
+            <section>
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Subscribe to newsletter</label>
+            </section>
+
+            <section>
+                <input type="checkbox" id="conditions" name="conditions" required>
+                <label for="conditions">I acknowledge the terms and conditions</label>
+            </section>
+
+            <section>
+                <button type="submit">Submit</button>
+            </section>
+
+            <div class="footer-nav">
+    <div class="footer-item">
+        <img src="images/old_testament.webp" alt="Old T">
+    </div>
+    <div class="footer-item">
+        <img src="images/new_testament.webp" alt="Old T">
+    </div>
+    <div class="footer-item">
+        <img src="images/book_of_mormon.webp" alt="BOM">
+    </div>
+    <div class="footer-item">
+        <img src="images/doctrine_and_covenants.webp" alt="D&C">
+    </div>
+    <div class="footer-item">
+        <img src="images/pearl_of_great_price.webp" alt="Pearl">
+    </div>
+    </div>
+
+
+
+        </form>
+    </div>
+
+
+
+
+    <div id="output"></div>
+
+    <script>
+        // Here is some Javascript to start looking forward to wdd131
+        document.getElementById("closeBtn").addEventListener("click", function () {
+            document.getElementById("formContainer").style.display = "none";
+         });
+        const form = document.getElementById('myForm');
+        const output = document.getElementById('output');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop form from actually submitting
+
+            const formData = new FormData(form);
+            const entries = [];
+
+            for (const [key, value] of formData.entries()) {
+                if (key == "password") {
+                    entries.push(`<strong>${key}</strong>: ${value} (you should probably encrypt the password)`);
+                } else {
+                    entries.push(`<strong>${key}</strong>: ${value}`);
+                }
+            }
+
+            output.innerHTML = `
+            <br>  
+            <h3>Here is the data that would be sent to the server:</h3>
+            <ul>
+                ${entries.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            `;
+                });
+    </script>
+
+</body>
+
+</html>
